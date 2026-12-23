@@ -1,130 +1,184 @@
-import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import { FaEnvelope, FaMapMarkerAlt, FaPhone, FaGithub, FaTwitter } from 'react-icons/fa'
-import { FaLinkedin, FaUpwork } from 'react-icons/fa6'
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaPhone,
+  FaGithub,
+  FaTwitter,
+} from "react-icons/fa";
+import { FaLinkedin, FaUpwork } from "react-icons/fa6";
 
 const Contact = () => {
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState("");
 
   const onSubmit = async (e) => {
-    e.preventDefault()
-    const form = e.target
-    setStatus('sending')
-    const body = Object.fromEntries(new FormData(form))
+    e.preventDefault();
+    const form = e.target;
+    setStatus("sending");
+    const body = Object.fromEntries(new FormData(form));
     try {
-      const res = await fetch('http://localhost:5000/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      })
-      const data = await res.json()
+      const res = await fetch(
+        "https://myportfolio-vpgj.onrender.com/api/contact",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        },
+      );
+      const data = await res.json();
       if (data.success) {
-        setStatus('success')
-        form.reset()
+        setStatus("success");
+        form.reset();
       } else {
-        setStatus('error')
+        setStatus("error");
       }
     } catch {
-      setStatus('error')
+      setStatus("error");
     }
-  }
+  };
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, ease: 'easeInOut' }}
+      transition={{ duration: 1, ease: "easeInOut" }}
       viewport={{ once: false, amount: 0.2 }}
-      id='contact'
-      className='py-20 bg-dark-200'
+      id="contact"
+      className="py-20 bg-dark-200"
     >
-      <div className='container mx-auto px-6'>
-        <h2 className='text-3xl font-bold text-center mb-4'>
+      <div className="container mx-auto px-6">
+        <h2 className="text-3xl font-bold text-center mb-4">
           Get In
-          <span className='text-purple'>Tuch</span>
+          <span className="text-purple">Tuch</span>
         </h2>
-        <p className='text-gray-400 text-center max-w-2xl mx-auto mb-16'>Have a project in mind or want to collaborat? let's talk</p>
+        <p className="text-gray-400 text-center max-w-2xl mx-auto mb-16">
+          Have a project in mind or want to collaborat? let's talk
+        </p>
 
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto'>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
           {/*Contact Form */}
           <div>
-            <form onSubmit={onSubmit} className='space-y-6'>
+            <form onSubmit={onSubmit} className="space-y-6">
               <div>
-                <label htmlFor="name" className='block text-gray-300 mb-2'>Your Name</label>
+                <label htmlFor="name" className="block text-gray-300 mb-2">
+                  Your Name
+                </label>
                 <input
-                  id='name' name='name' required
-                  className='w-full bg-dark-300 border-dark-400 rounded-lg px-4 py-3 outline-none'
-                  type='text' />
-              </div>
-
-              <div>
-                <label htmlFor="email" className='block text-gray-300 mb-2'>Email Address</label>
-                <input
-                  id='email' name='email' required
-                  className='w-full bg-dark-300 border-dark-400 rounded-lg px-4 py-3 outline-none'
-                  type='email' />
-              </div>
-
-              <div>
-                <label htmlFor="Message" className='block text-gray-300 mb-2'>Your Message</label>
-                <textarea
-                  id='Message' name='message' required
-                  className='w-full h-40 bg-dark-300 border-dark-400 rounded-lg px-4 py-3 outline-none'
+                  id="name"
+                  name="name"
+                  required
+                  className="w-full bg-dark-300 border-dark-400 rounded-lg px-4 py-3 outline-none"
+                  type="text"
                 />
               </div>
-              <button type='submit' className='w-full px-6 py-3 bg-purple rounded-lg font-medium hover:bg-purple-700 transition duration-300 cursor-pointer'>
-                {status === 'sending' ? 'Sending...' : 'Send'}
+
+              <div>
+                <label htmlFor="email" className="block text-gray-300 mb-2">
+                  Email Address
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  required
+                  className="w-full bg-dark-300 border-dark-400 rounded-lg px-4 py-3 outline-none"
+                  type="email"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="Message" className="block text-gray-300 mb-2">
+                  Your Message
+                </label>
+                <textarea
+                  id="Message"
+                  name="message"
+                  required
+                  className="w-full h-40 bg-dark-300 border-dark-400 rounded-lg px-4 py-3 outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full px-6 py-3 bg-purple rounded-lg font-medium hover:bg-purple-700 transition duration-300 cursor-pointer"
+              >
+                {status === "sending" ? "Sending..." : "Send"}
               </button>
-              {status === 'success' && <p className='text-green-400'>Message sent. Thank you!</p>}
-              {status === 'error' && <p className='text-red-400'>Something went wrong. Please try again.</p>}
+              {status === "success" && (
+                <p className="text-green-400">Message sent. Thank you!</p>
+              )}
+              {status === "error" && (
+                <p className="text-red-400">
+                  Something went wrong. Please try again.
+                </p>
+              )}
             </form>
           </div>
 
           {/*Contact Information*/}
-          <div className='space-y-8'>
-            <div className='flex items-start'>
-              <div className='text-purple text-2xl mr-4'>
+          <div className="space-y-8">
+            <div className="flex items-start">
+              <div className="text-purple text-2xl mr-4">
                 <FaMapMarkerAlt />
               </div>
               <div>
-                <h3 className='text-lg font-semibold mb-2'>Location</h3>
-                <p className='text-gray-400'>Pakistn, Ialamabad</p>
+                <h3 className="text-lg font-semibold mb-2">Location</h3>
+                <p className="text-gray-400">Pakistn, Ialamabad</p>
               </div>
             </div>
 
-            <div className='flex items-start'>
-              <div className='text-purple text-2xl mr-4'>
+            <div className="flex items-start">
+              <div className="text-purple text-2xl mr-4">
                 <FaEnvelope />
               </div>
               <div>
-                <h3 className='text-lg font-semibold mb-2'>Email</h3>
-                <p className='text-gray-400'>itsfazalrahman@gmail.com</p>
+                <h3 className="text-lg font-semibold mb-2">Email</h3>
+                <p className="text-gray-400">itsfazalrahman@gmail.com</p>
               </div>
             </div>
 
-            <div className='flex items-start'>
-              <div className='text-purple text-2xl mr-4'>
+            <div className="flex items-start">
+              <div className="text-purple text-2xl mr-4">
                 <FaPhone />
               </div>
               <div>
-                <h3 className='text-lg font-semibold mb-2'>Phone</h3>
-                <p className='text-gray-400'>+92 3217336593</p>
+                <h3 className="text-lg font-semibold mb-2">Phone</h3>
+                <p className="text-gray-400">+92 3217336593</p>
               </div>
             </div>
 
-            <div className='pt-4'>
-              <h3 className='text-lg font-semibold mb-4'>Follow Me</h3>
-              <div className='flex space-x-4'>
-                <a href="https://github.com/itsfazalrahman" target="_blank" rel="noreferrer" className='w-12 h-12 rounded-full bg-dark-300 flex items-center justify-center text-purple hover:bg-purple hover:text-white transition duration-300'>
+            <div className="pt-4">
+              <h3 className="text-lg font-semibold mb-4">Follow Me</h3>
+              <div className="flex space-x-4">
+                <a
+                  href="https://github.com/itsfazalrahman"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-12 h-12 rounded-full bg-dark-300 flex items-center justify-center text-purple hover:bg-purple hover:text-white transition duration-300"
+                >
                   <FaGithub />
                 </a>
-                <a href="https://www.linkedin.com/in/itsfazalrahman" target="_blank" rel="noreferrer" className='w-12 h-12 rounded-full bg-dark-300 flex items-center justify-center text-blue-400 hover:bg-blue-400 hover:text-white transition duration-300'>
+                <a
+                  href="https://www.linkedin.com/in/itsfazalrahman"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-12 h-12 rounded-full bg-dark-300 flex items-center justify-center text-blue-400 hover:bg-blue-400 hover:text-white transition duration-300"
+                >
                   <FaLinkedin />
                 </a>
-                <a href="https://www.upwork.com/freelancers/~01d046e5d93ba67128" target="_blank" rel="noreferrer" className='w-12 h-12 rounded-full bg-dark-300 flex items-center justify-center text-white hover:bg-white hover:text-white transition duration-300'>
+                <a
+                  href="https://www.upwork.com/freelancers/~01d046e5d93ba67128"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-12 h-12 rounded-full bg-dark-300 flex items-center justify-center text-white hover:bg-white hover:text-white transition duration-300"
+                >
                   <FaUpwork />
                 </a>
-                <a href="https://github.com/itsfazalrahman" target="_blank" rel="noreferrer" className='w-12 h-12 rounded-full bg-dark-300 flex items-center justify-center text-blue-400 hover:bg-blue-400 hover:text-white transition duration-300'>
+                <a
+                  href="https://github.com/itsfazalrahman"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-12 h-12 rounded-full bg-dark-300 flex items-center justify-center text-blue-400 hover:bg-blue-400 hover:text-white transition duration-300"
+                >
                   <FaTwitter />
                 </a>
               </div>
@@ -133,7 +187,7 @@ const Contact = () => {
         </div>
       </div>
     </motion.div>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;

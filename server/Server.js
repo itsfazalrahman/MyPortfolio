@@ -1,21 +1,23 @@
-require('dotenv').config()
-const express = require('express')
-const cors = require('cors')
-const nodemailer = require('nodemailer')
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+const nodemailer = require("nodemailer");
 
-const app = express()
-app.use(cors({ origin: ['http://localhost:5173'] }))
-app.use(express.json())
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "https://itsfazalrahman.github.io"],
+  }),
+);
 
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
+  service: "gmail",
   auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
-})
+});
 
-app.post('/api/contact', async (req, res) => {
-  const { name, email, message } = req.body
+app.post("/api/contact", async (req, res) => {
+  const { name, email, message } = req.body;
   if (!name || !email || !message) {
-    return res.status(400).json({ success: false })
+    return res.status(400).json({ success: false });
   }
   try {
     await transporter.sendMail({
@@ -24,12 +26,14 @@ app.post('/api/contact', async (req, res) => {
       replyTo: email,
       subject: `Portfolio message from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    })
-    res.json({ success: true })
+    });
+    res.json({ success: true });
   } catch (err) {
-    console.error(err)
-    res.status(500).json({ success: false })
+    console.error(err);
+    res.status(500).json({ success: false });
   }
-})
+});
 
-app.listen(process.env.PORT || 5000, () => console.log('Server running on port 5000'))
+app.listen(process.env.PORT || 5000, () =>
+  console.log("Server running on port 5000"),
+);
