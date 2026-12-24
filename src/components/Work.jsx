@@ -60,7 +60,7 @@ const Work = () => {
               exit="exit"
               transition={{ duration: 0.7, ease: [1, 1, 0, -0] }}
               style={{ gridArea: "1 / 1" }}
-              className="space-y-12"
+              className="space-y-12 min-w-0"
             >
               {visibleWork.map((data, index) => (
                 <div
@@ -72,7 +72,8 @@ const Work = () => {
 
                   {/* Box */}
                   <div className="bg-dark-300 rounded-2xl p-6 min-h-[10rem]">
-                    <div className="flex justify-between items-start gap-3 mb-2">
+                    <div className="flex flex-wrap justify-between items-start gap-3 mb-2">
+                      {" "}
                       <h3 className="text-base md:text-base font-semibold md:whitespace-nowrap">
                         {data.role}
                       </h3>

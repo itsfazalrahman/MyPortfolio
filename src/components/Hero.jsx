@@ -10,7 +10,7 @@ const Hero = () => {
       transition={{ duration: 0.6, ease: "easeInOut" }}
       viewport={{ once: true }}
       id="home"
-      className="min-h-screen pt-20 pb-16 bg-gradient-to-r from-dark-100 via-dark-300 to-dark-100"
+      className="min-h-screen pt-28 md:pt-20 pb-16 bg-gradient-to-r from-dark-100 via-dark-300 to-dark-100"
     >
       <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
         {/* Left Side Content */}

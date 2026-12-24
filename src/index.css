@@ -72,3 +72,12 @@ html.light body {
 html.light .bg-purple {
   color: #ffffff;
 }
+
+@media (max-width: 767px) {
+  .typewriter {
+    width: auto;
+    white-space: normal;
+    border-right: 0;
+    animation: none;
+  }
+}
